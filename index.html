@@ -1,0 +1,885 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Сравнение 12 осей</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Страница сравнения результатов политического теста 12 Axes для семи участников: политический компас с кликабельными фишками и названиями идеологий, полоса прогрессисты и традиционалисты, карточки участников с сортировкой, совместимость пар с режимом по очереди, вертикальные оси с процентами, рекорды по осям, роли и шанс объединения. Похоже на сравнение результатов 8values, 9axes и политического компаса.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* Layout: sticky participant bar over five views. Identity per participant = deep colour (--pd) for squares, pills and cards, lighter --p for lines and dots. Vertical axis board: track on the left, nickname pills on the right joined by arrows. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --fg:#151a22; --muted:#5a6473; --line:#e0e4ea; --accent:#2f5bea;
+  --polA:#2c7be5; --polB:#e6892e;
+  --g0:#2f5bea; --g1:#0f9d8a; --g2:#d9822b; --g3:#8a5cd6;
+  --pd0:#850012; --pd1:#14603a; --pd2:#8f5f00; --pd3:#2c2e33; --pd4:#4a4f5b; --pd5:#2c4b80; --pd6:#4c2c68;
+  --p0:#c0152f; --p1:#12824d; --p2:#b87800; --p3:#3a3d44; --p4:#6b7384; --p5:#2f5fb3; --p6:#7a45a8;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --head:'Manrope','Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1116; --surface:#161a21; --fg:#eef1f5; --muted:#9aa4b2; --line:#272e39; --accent:#6f93ff;
+  --polA:#5aa0ff; --polB:#f0a04b;
+  --g0:#6f93ff; --g1:#3cc7b3; --g2:#f0a04b; --g3:#b08cff;
+  --p0:#ff6b78; --p1:#3fd08f; --p2:#f2a81d; --p3:#e3e6ec; --p4:#a2abbd; --p5:#78a2f0; --p6:#bb92ea;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1116; --surface:#161a21; --fg:#eef1f5; --muted:#9aa4b2; --line:#272e39; --accent:#6f93ff;
+  --polA:#5aa0ff; --polB:#f0a04b;
+  --g0:#6f93ff; --g1:#3cc7b3; --g2:#f0a04b; --g3:#b08cff;
+  --p0:#ff6b78; --p1:#3fd08f; --p2:#f2a81d; --p3:#e3e6ec; --p4:#a2abbd; --p5:#78a2f0; --p6:#bb92ea;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--font);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto}
+h1,h2,h3{font-family:var(--head);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(1.6rem,4vw,2.25rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.2rem;font-weight:700}
+h3{font-size:1rem;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+header.top{padding-block:28px 14px;display:grid;gap:8px}
+header.top p{max-width:62ch}
+
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips.wrapchips{flex-wrap:wrap;overflow:visible}
+.chips::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:500 .85rem var(--font);cursor:pointer}
+.chip[aria-pressed="false"]{opacity:.45;background:transparent}
+.chip[aria-pressed="mixed"]{opacity:.8;border-style:dashed}
+:is(.chip,.tab,.btn,.jb,select,.mk,.sm,.lgi,.pcard,.lb,.tg):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;background:var(--c,var(--muted))}
+.tabs{display:flex;gap:4px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.tab{padding:6px 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem;white-space:nowrap}
+.tab[aria-current="page"]{background:var(--fg);color:var(--bg)}
+
+main{padding-top:22px;display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+#view{min-width:0}
+.stack{display:grid;gap:26px;grid-template-columns:minmax(0,1fr);margin-top:22px}
+section.block{display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr);scroll-margin-top:120px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.note{font-size:.85rem;color:var(--muted);max-width:70ch}
+.btn{font:500 .85rem var(--font);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+
+/* avatars and markers */
+.av{display:inline-grid;place-items:center;width:var(--s,36px);height:var(--s,36px);border-radius:10px;background:var(--d);color:#fff;font:700 calc(var(--s,36px)*.4) var(--head);font-style:normal;border:2px solid rgba(255,255,255,.45);box-shadow:0 2px 8px rgba(0,0,0,.3);flex:none;padding:0;line-height:1}
+.av.rd{border-radius:50%}
+button.av{cursor:pointer;appearance:none}
+
+/* compass */
+.compgrid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.compgrid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.cwrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:". top ." "left plot right" ". bottom .";gap:8px;max-width:600px;margin:0 auto}
+.lt{font:600 .72rem var(--font);letter-spacing:.22em;text-transform:uppercase;color:var(--muted);text-align:center}
+.lt.top{grid-area:top}.lt.bottom{grid-area:bottom}
+.lt.left{grid-area:left;writing-mode:vertical-rl;transform:rotate(180deg);align-self:center}
+.lt.right{grid-area:right;writing-mode:vertical-rl;align-self:center}
+.plot{grid-area:plot;position:relative;aspect-ratio:1}
+.plot>svg{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:6px}
+.plot>svg.ov{z-index:1;pointer-events:none;border-radius:0;overflow:visible}
+.mk{position:absolute;left:0;top:0;transform:translate(-50%,-50%);z-index:2;--s:34px}
+.mk[aria-pressed="true"]{z-index:4;outline:3px solid #fff;outline-offset:1px;transform:translate(-50%,-50%) scale(1.12)}
+.mlab,.slab{position:absolute;z-index:6;pointer-events:none;background:var(--d,var(--fg));color:#fff;border:1px solid rgba(255,255,255,.38);font:600 .78rem/1.25 var(--font);padding:3px 9px;border-radius:8px;white-space:normal;text-align:center;width:max-content;box-shadow:0 2px 8px rgba(0,0,0,.28)}
+.mlab{transform:translateX(-50%)}
+.slab{transform:translateX(-50%)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:16px}
+.lgi{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:600 .95rem var(--font);cursor:pointer;text-align:left}
+.lgi[aria-pressed="true"]{border-color:var(--fg)}
+.lgi .av{--s:30px}
+.strip{margin-top:18px;padding:0 16px}
+.sl{display:flex;justify-content:space-between;gap:10px;font:600 .72rem var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:8px -16px 0}
+.sarea{position:relative}
+.stem{position:absolute;bottom:0;width:2px;margin-left:-1px;background:var(--muted);opacity:.7}
+.stem.on{background:var(--fg);opacity:.9;z-index:1}
+.sm{position:absolute;transform:translateX(-50%);--s:30px;z-index:2}
+.sm[aria-pressed="true"]{outline:3px solid var(--fg);outline-offset:1px;z-index:3}
+.sbar{height:14px;border-radius:4px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1px,transparent 1px 10%),linear-gradient(90deg,#f3c4dd,#d9d9df 50%,#dccfc0)}
+.info{display:grid;gap:12px;align-content:start}
+.infohead{display:flex;gap:12px;align-items:center}
+.infohead h3{font-size:1.2rem}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;border-top:1px solid var(--line);padding-top:10px}
+.kv span{color:var(--muted)}
+.kv b{font-weight:600;text-align:right}
+.nbr{display:flex;gap:10px;align-items:center}
+.nbr small{display:block;color:var(--muted);line-height:1.3}
+.drow{display:grid;grid-template-columns:auto minmax(4.6rem,6.5rem) 1fr auto;gap:8px;align-items:center;font-size:.86rem}
+.drow .av{--s:24px;border-width:1.5px;box-shadow:none}
+.dbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.dbar i{display:block;height:100%;border-radius:3px;background:var(--c)}
+.drow b{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.tag{display:inline-block;font-size:.74rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);width:max-content}
+
+/* toolbars */
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 14px}
+.ctl label{font-size:.85rem}
+select{font:500 .9rem var(--font);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:100%}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg2 button{font:500 .82rem var(--font);color:var(--fg);background:var(--surface);border:0;padding:6px 10px;cursor:pointer}
+.seg2 button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jb{flex:none;font:600 .85rem var(--font);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+
+/* participant cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px}
+.pc{background:var(--d);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:16px;display:grid;gap:12px;min-width:0;align-content:start}
+.pc .eyebrow{color:rgba(255,255,255,.72)}
+.pc h3{font-size:1.3rem;color:#fff}
+.pc .head{display:flex;gap:12px;align-items:center}
+.pc .head .av{--s:46px}
+.pc .box{background:rgba(0,0,0,.24);border-radius:12px;padding:12px;display:grid;gap:6px;min-width:0}
+.pc .big{font:800 1.9rem var(--head);line-height:1}
+.pc .sub{color:rgba(255,255,255,.72);font-size:.82rem}
+.ar{display:grid;grid-template-columns:minmax(7.4rem,9.4rem) minmax(0,1fr) 2.6rem;gap:8px;align-items:center;font-size:.85rem}
+.ab{height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.ab i{display:block;height:100%;border-radius:3px}
+.ar b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+.r{display:flex;justify-content:space-between;gap:10px;font-size:.84rem}
+.r b{font-variant-numeric:tabular-nums;flex:none}
+.pc .tag{border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.85)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.lb{font:600 .82rem var(--font);color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:6px 10px;cursor:pointer;text-decoration:none}
+
+/* compatibility */
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.pcard{display:flex;gap:14px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--fg);font:inherit;cursor:pointer;min-width:0}
+.pcard:hover{border-color:var(--muted)}
+.avs{display:inline-flex;flex:none}
+.avs .av+.av{margin-left:-14px}
+.pi{display:grid;gap:4px;min-width:0;flex:1}
+.pi b{font-weight:600}
+.pbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:4px}
+.pv{font:800 1.6rem var(--head);font-variant-numeric:tabular-nums;line-height:1.1}
+.pi small{color:var(--muted);font-size:.76rem;line-height:1.3}
+.grp2{display:grid;gap:10px}
+.gh{display:flex;gap:12px;align-items:center;padding-top:6px}
+.gh small{display:block;color:var(--muted);line-height:1.3}
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.ins{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start}
+.ins .big{font:800 1.5rem var(--head);font-variant-numeric:tabular-nums}
+.ins .who{font-weight:600;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+
+/* vertical axes board */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.vax{display:grid;gap:8px;align-content:start}
+.axhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;align-items:baseline}
+.axhead .rng{font-size:.8rem;color:var(--muted)}
+.vpole{font:600 .8rem var(--font);padding:5px 11px;border-radius:999px;width:max-content;max-width:100%;color:var(--fg);background:color-mix(in srgb,var(--pc) 24%,var(--surface));border:1px solid color-mix(in srgb,var(--pc) 60%,var(--surface))}
+.vplot{position:relative;height:340px}
+.vtrack{position:absolute;left:17px;width:6px;border-radius:3px;background:linear-gradient(180deg,color-mix(in srgb,var(--ta) 70%,var(--surface)),color-mix(in srgb,var(--fg) 14%,var(--surface)) 50%,color-mix(in srgb,var(--tb) 70%,var(--surface)))}
+.vtick{position:absolute;left:11px;width:18px;height:1px;background:var(--muted);opacity:.4}
+.vtick.mid{left:8px;width:24px;opacity:.85}
+.vdot{position:absolute;left:20px;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--c);border:2px solid var(--surface);z-index:2}
+.vcon{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:1}
+.vlab{position:absolute;left:78px;transform:translateY(-50%);display:inline-flex;align-items:center;gap:7px;padding:3px 10px;border-radius:999px;background:var(--d);color:#fff;font:600 .78rem var(--font);white-space:nowrap;max-width:calc(100% - 78px);border:1px solid rgba(255,255,255,.3);z-index:2}
+.vlab em{font-style:normal;font-weight:500;opacity:.92;font-variant-numeric:tabular-nums}
+.vtog{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vtog .av{--s:26px;border-width:1.5px}
+.vtog .av[aria-pressed="false"]{opacity:.3;box-shadow:none}
+.vtog .lbl{font-size:.74rem;color:var(--muted);margin-right:2px}
+.groupname{display:flex;align-items:center;gap:8px;margin-top:6px}
+.groupname::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--gc)}
+
+/* records, roles, unity */
+.rec{display:grid;gap:10px}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding-top:8px;border-top:1px solid var(--line)}
+.rrow:first-of-type{border-top:0;padding-top:0}
+.rrow .t{font-size:.78rem;color:var(--muted);grid-column:1/-1}
+.rrow .who{display:flex;align-items:center;gap:8px;font-weight:600;min-width:0}
+.rrow .who .av{--s:26px;border-width:1.5px;box-shadow:none}
+.rrow b.v{font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;text-align:center;border-bottom:1px solid var(--line);font-size:.88rem;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1}
+thead th{font-weight:600;font-size:.82rem}
+tr.grp th{text-align:left;background:var(--bg);font-family:var(--head);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.axname{white-space:normal;min-width:11rem}
+td.axname .p{font-size:.76rem;color:var(--muted)}
+td.axname .p i{font-style:normal;font-weight:600}
+td.l{text-align:left}
+.pa{color:var(--polA)} .pb{color:var(--polB)}
+.mx td.diag{color:var(--muted)}
+.mini{display:inline-block;width:70px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;margin-right:6px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--accent)}
+.best{display:grid;gap:8px}
+.brow{display:flex;gap:12px;align-items:center;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0}
+.brow .pi b{font-size:.9rem}
+.brow .pv{font-size:1.3rem}
+.ubuild{display:grid;gap:12px}
+.ubig{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.ubig .big{font:800 2.4rem var(--head);font-variant-numeric:tabular-nums}
+.frow{display:grid;grid-template-columns:minmax(6.4rem,9rem) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:.86rem}
+.fbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.fbar i{display:block;height:100%;border-radius:3px}
+.fv{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+
+/* pair detail */
+.pairctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.simbig{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.simbig .big{font:800 2.2rem var(--head);font-variant-numeric:tabular-nums}
+.prow{display:grid;grid-template-columns:minmax(6.4rem,9rem) minmax(0,1fr) 3.2rem;gap:10px;align-items:center;padding-block:8px;border-top:1px solid var(--line)}
+.prow:first-child{border-top:0}
+.prow .d{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.prow.hot .d{color:var(--polB)}
+.prow .nm b{font-size:.88rem;font-weight:600}
+.prow .nm small{display:block;color:var(--muted);font-size:.74rem;line-height:1.25}
+.track{position:relative;height:22px;margin:0 8px}
+.track::before{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--polA) 35%,var(--surface)),var(--line) 50%,color-mix(in srgb,var(--polB) 35%,var(--surface)))}
+.track::after{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:1px;background:var(--muted);opacity:.5}
+.track .pt{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--surface);z-index:2;background:var(--c)}
+.track .seg{position:absolute;top:50%;height:4px;margin-top:-2px;background:var(--fg);opacity:.35;border-radius:2px;z-index:1}
+.radarbox svg{width:100%;height:auto;max-width:680px;display:block;margin:0 auto}
+.radarbox text{font-family:var(--font)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:.85rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+@media (max-width:560px){
+  .prow{grid-template-columns:minmax(5.6rem,7.5rem) minmax(0,1fr) 2.8rem}
+  .ar{grid-template-columns:minmax(6.4rem,7.6rem) minmax(0,1fr) 2.4rem}
+  .frow{grid-template-columns:minmax(5.6rem,7rem) minmax(0,1fr) auto}
+  .mk{--s:30px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">12 Axes · сравнение результатов</div>
+    <h1>Сравнение 12 осей</h1>
+    <p class="muted">Компас, карточки, совместимость пар и вертикальные оси рядом. Кнопки ниже скрывают участников во всех вкладках.</p>
+  </header>
+
+  <div class="bar">
+    <div class="chips" id="chips" role="group" aria-label="Участники"></div>
+    <nav class="tabs" aria-label="Разделы">
+      <a class="tab" href="#compass" data-v="compass">Компас</a>
+      <a class="tab" href="#cards" data-v="cards">Участники</a>
+      <a class="tab" href="#compat" data-v="compat">Совместимость</a>
+      <a class="tab" href="#compare" data-v="compare">Сравнение</a>
+      <a class="tab" href="#table" data-v="table">Таблица</a>
+    </nav>
+  </div>
+
+  <main><div id="view"></div></main>
+</div>
+
+<script>
+/* Первый полюс сверху или слева; значение оси = доля первого полюса, %. Подтверждено карточками 12axes. */
+const AXES=[
+ {k:'est',n:'Структура',a:'Федерализм',b:'Унитаризм',g:0},
+ {k:'rep',n:'Представительство',a:'Демократия',b:'Автократия',g:0},
+ {k:'pod',n:'Власть',a:'Безопасность',b:'Свобода',g:0},
+ {k:'imi',n:'Иммиграция',a:'Ассимиляция',b:'Мультикультура',g:1},
+ {k:'dip',n:'Дипломатия',a:'Милитаризм',b:'Пацифизм',g:1},
+ {k:'int',n:'Интервенция',a:'Нейтралитет',b:'Национализм',g:1},
+ {k:'eco',n:'Экономика',a:'Государство',b:'Частное',g:2},
+ {k:'con',n:'Контроль',a:'Планирование',b:'Рынок',g:2},
+ {k:'com',n:'Торговля',a:'Протекционизм',b:'Глобализм',g:2},
+ {k:'rel',n:'Религия',a:'Светскость',b:'Религиозность',g:3},
+ {k:'mor',n:'Мораль',a:'Прогрессизм',b:'Традиционализм',g:3},
+ {k:'tec',n:'Технологии',a:'Технологии',b:'Биология',g:3}
+];
+const GROUPS=['Управление','Мир и общество','Экономика','Вера и будущее'];
+const KEYS=AXES.map(a=>a.k);
+const POLE={est:['#3b72d9','#e0662a'],rep:['#1fa58f','#d95a3a'],pod:['#5a7db5','#d9a000'],imi:['#e0405f','#7a55d9'],dip:['#7a9a2f','#3b86d9'],int:['#3ea66b','#e8672a'],eco:['#e0382f','#b08a4a'],con:['#9a4fd0','#1f9d5a'],com:['#c0752f','#1da1c9'],rel:['#e07a10','#4a55c9'],mor:['#e0409a','#8a6540'],tec:['#4d6fd0','#4aa83a']};
+const SUP={
+ est:['Самый федералистичный','Самый унитарный'],
+ rep:['Самый демократичный','Самый автократичный'],
+ pod:['Сильнее всех за безопасность','Самый свободолюбивый'],
+ imi:['Сильнее всех за ассимиляцию','Самый мультикультурный'],
+ dip:['Самый милитаристичный','Самый пацифистичный'],
+ int:['Самый нейтральный','Самый националистичный'],
+ eco:['Сильнее всех за государство','Сильнее всех за частное'],
+ con:['Сильнее всех за планирование','Сильнее всех за рынок'],
+ com:['Самый протекционистичный','Самый глобалистичный'],
+ rel:['Самый светский','Самый религиозный'],
+ mor:['Самый прогрессивный','Самый традиционалистичный'],
+ tec:['Самый технологичный','Самый биоконсервативный']
+};
+const REL={orthodox:'Православие',islam:'Ислам'};
+
+/* Чтобы добавить участника: новый объект в конец массива (v — 12 значений в порядке KEYS, xy — позиция на компасе от -1 до 1, y вверх = власть). Цвет берётся из --pd и --p по индексу, для 8-го и далее добавить токены. o — порядок по дате (сортировка «По дате» и подпись в карточке); цвет фишки привязан к позиции в массиве, поэтому массив не переставляем. */
+const RAW=[
+ {n:'Сво',o:1,rel:null,v:[31.9,53.7,67.5,80.5,79,19.8,97.2,92.5,82.4,99.1,26.2,91.3],xy:[-0.78,0.454],
+  fam:'Радикальные левые',ide:'Национал-коммунизм',best:['Слободан Милошевич','Президент Югославии',93],
+  pers:[['Мао Цзэдун',91],['Никита Хрущев',91],['Леонид Брежнев',91]],
+  ctry:[['Первая французская республика',95],['Мозамбик Саморы Машела',94],['Китай Мао',91]]},
+ {n:'Шлепа',o:3,rel:null,v:[80.4,98.6,33.9,41.4,14.5,63.7,88.1,73.4,44.3,98.8,76.4,72.6],xy:[-0.72,-0.333],
+  fam:'Левые',ide:'Федеральный республиканизм',best:['Ник Срничек','Теоретик акселерационизма',96],
+  pers:[['Абраам Гильен',95],['Антон Паннекук',95],['Бертран Рассел',95]],
+  ctry:[['Парижская коммуна',94],['Анархистские Арагон и Каталония',91],['Свободная территория Украина',89]]},
+ {n:'Дисп',o:0,rel:'orthodox',v:[88.7,54.5,26.8,73.3,56.2,36.3,0.6,0.4,0.6,41,16.9,76],xy:[0.92,-0.745],
+  fam:'Либертарианцы',ide:'Либертарианский консерватизм',best:['Йоханнес Кайзер','Основатель PNL',93],
+  pers:[['Томас Соуэлл',92],['Рэнд Пол',90],['Ханс-Герман Хоппе',90]],
+  ctry:[['Лихтенштейн',83],['Речь Посполитая',81],['Грузия',78]]},
+ {n:'Лебедев',o:2,rel:null,v:[76,94.2,35.3,46.3,5.1,92.4,56.8,33,34.1,93.8,72.5,68.9],xy:[-0.214,-0.405],
+  fam:'Анархисты',ide:'Эгоистический анархизм',best:['Фил Циммерманн','Создатель PGP',94],
+  pers:[['Бертран Рассел',93],['Виталик Бутерин',93],['Барух Спиноза',92]],
+  ctry:[['Исландия',89],['Ирландия',89],['Швеция',88]]},
+ {n:'Булгаков',o:4,rel:'orthodox',v:[45,75.5,52.8,32.5,25.8,60.3,65.3,53.2,61.2,54.2,46.7,45.8],xy:[-0.228,0.034],
+  fam:'Центр',ide:'Христианская демократия',best:['Томаш Гарриг Масарик','Основатель Чехословакии',96],
+  pers:[['Рауль Альфонсин',96],['Жуселину Кубичек',95],['Пьер Трюдо',94]],
+  ctry:[['Южная Африка',97],['Мексика',97],['Бразилия',96]]},
+ {n:'Хас',o:5,rel:'islam',v:[30.6,60.2,58.8,71.2,62.4,28.1,72.7,65,75.2,53.6,44.3,57],xy:[-0.153,0.245],
+  fam:'Правые',ide:'Национализм',best:['Мишель Афляк','Сооснователь Баас',97],
+  pers:[['Фридрих Лист',97],['Франклин Д. Рузвельт',95],['Алду Ребелу',94]],
+  ctry:[['Франция',92],['Франция де Голля',92],['Австралийский Союз',91]]},
+ {n:'Баритоныч',o:6,ini:'Бр',rel:'orthodox',v:[79.5,56.1,69.9,59,69.5,29.3,66.1,68.3,77.6,42.1,24,25],xy:[-0.112,0.214],
+  fam:'Третья позиция',ide:'Панславизм',best:['Аристотель','Отец логики',92],
+  pers:[['Сохэй Камия',89],['Хосе Хервасио Артигас',87],['Сайго Такамори',87]],
+  ctry:[['Эфиопия',89],['Австралийский Союз',89],['Китай династии Цин',85]]}
+];
+const PEOPLE=RAW.map(r=>{
+  const v={};KEYS.forEach((k,i)=>v[k]=r.v[i]);
+  const url='https://12axes.vercel.app/results?'+KEYS.map(k=>k+'='+v[k]).join('&')+(r.rel?'&religion='+r.rel:'')+'&lang=ru';
+  return Object.assign({},r,{v,url});
+});
+
+/* ---------- состояние ---------- */
+let vis=new Set(PEOPLE.map((_,i)=>i)),view='compass',sel=0,pair=[0,1],pairSort='diff';
+let cmode='rank',corder='near',cwho='all';
+let cardSort='date',cardRev=false,cardFam='all',pins=new Set();
+let axOff={},uni=new Set(),pendingJump=null,pop={};
+try{
+  const s=JSON.parse(localStorage.getItem('compare12c')||'null');
+  if(s){
+    const ok=i=>Number.isInteger(i)&&i>=0&&i<PEOPLE.length;
+    if(Array.isArray(s.vis)){const x=s.vis.filter(ok);if(x.length)vis=new Set(x)}
+    if(Array.isArray(s.pins))pins=new Set(s.pins.filter(ok));
+    if(s.pop&&typeof s.pop==='object')Object.entries(s.pop).forEach(([k,v])=>{if(ok(+k)&&Number.isFinite(v)&&v>0)pop[+k]=Math.floor(v)});
+    if(s.axOff&&typeof s.axOff==='object')KEYS.forEach(k=>{if(Array.isArray(s.axOff[k]))axOff[k]=new Set(s.axOff[k].filter(ok))});
+  }
+}catch(e){}
+/* Популярность = число нажатий на фишку участника (компас, легенда, полоса морали, оси). Сейчас счётчик локальный, в этом браузере; для общего счёта на всех посетителей отправлять запрос из bump(). */
+const bump=i=>{pop[i]=(pop[i]||0)+1};
+function save(){try{localStorage.setItem('compare12c',JSON.stringify({vis:[...vis],pins:[...pins],pop,axOff:Object.fromEntries(Object.entries(axOff).map(([k,v])=>[k,[...v]]))}))}catch(e){}}
+
+/* ---------- помощники ---------- */
+const $=s=>document.querySelector(s);
+const mean=a=>a.reduce((s,v)=>s+v,0)/(a.length||1);
+const f1=n=>(Math.round(n*10)/10).toString().replace('.',',');
+const pc=n=>Math.round(n)+'%';
+const plural=(n,a,b,c)=>{const m=n%100,k=n%10;return (m>10&&m<20)?c:k===1?a:(k>1&&k<5)?b:c};
+const dot=i=>`<i class="dot" style="--c:var(--p${i})"></i>`;
+const ini=p=>p.ini||p.n[0];
+const av=(i,s,rd)=>`<i class="av${rd?' rd':''}" style="--d:var(--pd${i});--s:${s}px">${ini(PEOPLE[i])}</i>`;
+const list=()=>PEOPLE.map((p,i)=>({p,i})).filter(o=>vis.has(o.i));
+/* Сходство: средняя разница по 12 осям, масштаб 1,22 подобран по пяти парам сайта (Дисп×Булгаков 48, Дисп×Лебедев 60, Дисп×Шлепа 51, Дисп×Сво 50, Булгаков×Лебедев 76). Ошибка на них до 8 п.п. */
+const SIM_K=1.22;
+const sim=(p,q)=>Math.max(0,100-SIM_K*mean(AXES.map(a=>Math.abs(p.v[a.k]-q.v[a.k]))));
+const rad=p=>mean(AXES.map(a=>Math.abs(p.v[a.k]-50)))*2;
+const dom=(p,a)=>{const v=p.v[a.k];return v>=50?f1(v)+'% '+a.a:f1(100-v)+'% '+a.b};
+const range=(a,L)=>{let lo=null,hi=null;L.forEach(o=>{const v=o.p.v[a.k];if(!lo||v<lo.v)lo={v,o};if(!hi||v>hi.v)hi={v,o}});return {lo,hi,r:hi.v-lo.v}};
+const dist=(p,q)=>Math.hypot(p.xy[0]-q.xy[0],p.xy[1]-q.xy[1])/0.1; /* в клетках сетки компаса, 20 клеток в ширину */
+const byName=(a,b)=>a.p.n.localeCompare(b.p.n,'ru');
+const isOn=(k,i)=>!(axOff[k]&&axOff[k].has(i));
+function setAx(k,i,on){const s=axOff[k]||(axOff[k]=new Set());if(on)s.delete(i);else s.add(i)}
+
+function renderChips(){
+  $('#chips').innerHTML=PEOPLE.map((p,i)=>`<button class="chip" data-i="${i}" aria-pressed="${vis.has(i)}">${dot(i)}${p.n}</button>`).join('');
+}
+
+/* ================= Компас ================= */
+function compassSVG(){
+  let g='';
+  for(let i=1;i<20;i++){const c=i*5;g+=`<line x1="${c}" y1="0" x2="${c}" y2="100"/><line x1="0" y1="${c}" x2="100" y2="${c}"/>`}
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Политический компас">
+    <defs>
+      <linearGradient id="gtop" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f28b94"/><stop offset=".22" stop-color="#f28b94"/><stop offset=".35" stop-color="#e27fb3"/><stop offset=".5" stop-color="#b98cee"/><stop offset=".6" stop-color="#b08cf0"/><stop offset=".72" stop-color="#84acf2"/><stop offset=".82" stop-color="#6fc0f5"/><stop offset="1" stop-color="#6fc0f5"/></linearGradient>
+      <linearGradient id="gbot" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#9ede85"/><stop offset=".5" stop-color="#9ede85"/><stop offset=".62" stop-color="#cfe47c"/><stop offset=".75" stop-color="#f4e45f"/><stop offset="1" stop-color="#f4e45f"/></linearGradient>
+      <linearGradient id="gv" x1="0" x2="0" y1="0" y2="1"><stop offset=".34" stop-color="#fff"/><stop offset=".64" stop-color="#000"/></linearGradient>
+      <mask id="gm"><rect width="100" height="100" fill="url(#gv)"/></mask>
+    </defs>
+    <rect width="100" height="100" fill="url(#gbot)"/>
+    <rect width="100" height="100" fill="url(#gtop)" mask="url(#gm)"/>
+    <g stroke="rgba(0,0,0,.2)" stroke-width="1" style="vector-effect:non-scaling-stroke">${g}</g>
+    <g stroke="#111" stroke-width="2"><line x1="50" y1="0" x2="50" y2="100" style="vector-effect:non-scaling-stroke"/><line x1="0" y1="50" x2="100" y2="50" style="vector-effect:non-scaling-stroke"/></g>
+    <path d="M50 0 L47.8 4 L52.2 4Z M50 100 L47.8 96 L52.2 96Z M0 50 L4 47.8 L4 52.2Z M100 50 L96 47.8 L96 52.2Z" fill="#111"/>
+  </svg>`;
+}
+/* Раздвигает наложившиеся фишки, истинную точку помечает чёрным кружком и тянет к фишке линию. */
+function layoutCompass(){
+  const plot=document.getElementById('plot');if(!plot)return;
+  const W=plot.clientWidth;if(!W)return;
+  plot.querySelectorAll('.ov,.mlab').forEach(e=>e.remove());
+  const els=[...plot.querySelectorAll('.mk')];if(!els.length)return;
+  const m=els[0].offsetWidth||34,gap=m+4,edge=m*.25;
+  const pts=els.map(el=>{const i=+el.dataset.sel,p=PEOPLE[i];const tx=(p.xy[0]+1)/2*W,ty=(1-p.xy[1])/2*W;return {el,i,tx,ty,x:tx,y:ty}});
+  for(let it=0;it<400;it++){
+    let moved=false;
+    for(let a=0;a<pts.length;a++)for(let b=a+1;b<pts.length;b++){
+      const A=pts[a],B=pts[b];let dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy);
+      if(d<gap){
+        if(d<.01){const ang=a*2.4+b;dx=Math.cos(ang);dy=Math.sin(ang);d=1}
+        const push=(gap-d)/2+.01,ux=dx/d,uy=dy/d;
+        A.x-=ux*push;A.y-=uy*push;B.x+=ux*push;B.y+=uy*push;moved=true;
+      }
+    }
+    pts.forEach(q=>{q.x=Math.min(W-edge,Math.max(edge,q.x));q.y=Math.min(W-edge,Math.max(edge,q.y))});
+    if(!moved)break;
+  }
+  pts.forEach(q=>{q.el.style.left=q.x+'px';q.el.style.top=q.y+'px'});
+  const s=pts.find(q=>q.i===sel);
+  let svg=`<svg class="ov" viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" aria-hidden="true">`;
+  if(s){
+    let nb=null;
+    pts.forEach(q=>{if(q.i===sel)return;const d=Math.hypot(q.tx-s.tx,q.ty-s.ty);if(!nb||d<nb.d)nb={q,d}});
+    if(nb)svg+=`<line x1="${s.x}" y1="${s.y}" x2="${nb.q.x}" y2="${nb.q.y}" stroke="#111" stroke-width="2" stroke-dasharray="5 4"/>`;
+  }
+  pts.forEach(q=>{
+    if(Math.hypot(q.x-q.tx,q.y-q.ty)>3)svg+=`<line x1="${q.tx}" y1="${q.ty}" x2="${q.x}" y2="${q.y}" stroke="#111" stroke-width="1.4"/>`;
+    svg+=`<circle cx="${q.tx}" cy="${q.ty}" r="3.4" fill="#111" stroke="#fff" stroke-width="1.3"/>`;
+  });
+  plot.insertAdjacentHTML('beforeend',svg+'</svg>');
+  if(s){
+    const lab=document.createElement('div');lab.className='mlab';lab.style.setProperty('--d','var(--pd'+sel+')');lab.textContent=PEOPLE[sel].ide;lab.style.maxWidth=(W-6)+'px';
+    plot.appendChild(lab);
+    const w=lab.offsetWidth,h=lab.offsetHeight,x0=Math.max(w/2,Math.min(W-w/2,s.x));
+    const up=s.y-m/2-h-8,dn=s.y+m/2+8,step=m*.9;
+    /* Из четырёх мест выбираем то, где подпись меньше всего закрывает чужие фишки и не выходит за поле. */
+    const cands=[up,dn,up-step,dn+step];
+    const score=(t,n)=>pts.filter(q=>q.i!==sel&&q.x>x0-w/2-m/2&&q.x<x0+w/2+m/2&&q.y>t-m/2&&q.y<t+h+m/2).length*10+(t<-20||t+h>W+20?50:0)+n;
+    let top=cands[0],best=1e9;
+    cands.forEach((t,n)=>{const sc=score(t,n);if(sc<best){best=sc;top=t}});
+    lab.style.left=x0+'px';lab.style.top=top+'px';
+  }
+}
+function layoutStrip(){
+  const area=document.querySelector('.sarea');if(!area)return;
+  const lab=area.querySelector('.slab');if(!lab)return;
+  const W=area.clientWidth,w=lab.offsetWidth,x=parseFloat(lab.dataset.pos)/100*W;
+  lab.style.left=Math.max(w/2-14,Math.min(W-w/2+14,x))+'px';
+}
+function layoutAll(){layoutCompass();layoutStrip()}
+
+function stripHTML(L){
+  const GAP=11,LH=36,base=6,size=30;
+  const items=L.map(o=>({o,pos:100-o.p.v.mor})).sort((a,b)=>a.pos-b.pos);
+  const last=[];
+  items.forEach(it=>{let ln=0;while(last[ln]!==undefined&&it.pos-last[ln]<GAP)ln++;it.lane=ln;last[ln]=it.pos});
+  const H=base+Math.max(1,last.length)*LH+34;
+  const marks=items.map(it=>{
+    const b=base+it.lane*LH;
+    const on=it.o.i===sel;
+    let h=`<i class="stem${on?' on':''}" style="left:${it.pos}%;height:${on?H-30:b}px"></i><button class="av sm" data-sel="${it.o.i}" aria-pressed="${on}" aria-label="${it.o.p.n}: традиционализм ${pc(it.pos)}" style="--d:var(--pd${it.o.i});left:${it.pos}%;bottom:${b}px">${ini(it.o.p)}</button>`;
+    if(on)h+=`<span class="slab" data-pos="${it.pos}" style="left:${it.pos}%;top:0;--d:var(--pd${it.o.i})">${it.o.p.ide}</span>`;
+    return h;
+  }).join('');
+  return `<div class="strip"><div class="sarea" style="height:${H}px">${marks}</div><div class="sbar"></div><div class="sl"><span>Прогрессисты</span><span>Традиционалисты</span></div></div>`;
+}
+function infoHTML(L){
+  const sp=PEOPLE[sel];
+  const others=L.filter(o=>o.i!==sel).map(o=>({o,d:dist(sp,o.p)})).sort((a,b)=>a.d-b.d);
+  const maxd=others.length?others[others.length-1].d:1;
+  const nb=others[0],trad=100-sp.v.mor;
+  let h=`<div class="infohead">${av(sel,48)}<div><div class="eyebrow">${sp.fam}</div><h3>${sp.ide}</h3></div></div>
+    <div class="kv"><span>Участник</span><b>${sp.n}${sp.rel?` <span class="tag">${REL[sp.rel]}</span>`:''}</b></div>
+    <div class="kv"><span>Ближе всего по идеологии</span><b>${sp.best[0]}, ${sp.best[2]}%</b></div>
+    <div class="kv"><span>Мораль</span><b>${trad>=50?'Традиционализм '+pc(trad):'Прогрессизм '+pc(100-trad)}</b></div>
+    <div class="kv"><span>Радикальность</span><b>${pc(rad(sp))}</b></div>`;
+  if(nb){
+    h+=`<div class="eyebrow" style="margin-top:4px">Ближайший сосед на компасе</div>
+    <div class="nbr">${av(nb.o.i,40)}<div><b>${nb.o.p.n}</b><small>${f1(nb.d)} клетки сетки · сходство по 12 осям ${pc(sim(sp,nb.o.p))}</small></div></div>
+    <div class="eyebrow" style="margin-top:4px">Расстояние до остальных, клеток</div>
+    <div style="display:grid;gap:8px">${others.map(x=>`<div class="drow">${av(x.o.i,24)}<span>${x.o.p.n}</span><span class="dbar"><i style="width:${Math.max(3,x.d/maxd*100)}%;--c:var(--p${x.o.i})"></i></span><b>${f1(x.d)}</b></div>`).join('')}</div>`;
+  }else h+=`<p class="note">Включите хотя бы ещё одного участника, чтобы увидеть соседа.</p>`;
+  return h+`<div class="links"><button class="btn" data-go="cards" data-sel="${sel}">Открыть карточку</button></div>`;
+}
+function viewCompass(){
+  const L=list();
+  if(!L.some(o=>o.i===sel))sel=L[0].i;
+  const marks=L.map(o=>`<button class="av mk" data-sel="${o.i}" aria-pressed="${o.i===sel}" aria-label="${o.p.n}, ${o.p.ide}" style="--d:var(--pd${o.i})">${ini(o.p)}</button>`).join('');
+  const legend=L.map(o=>`<button class="lgi" data-sel="${o.i}" aria-pressed="${o.i===sel}">${av(o.i,30)}${o.p.n}</button>`).join('');
+  return `<section class="block"><h2>Политический компас</h2>
+    <div class="compgrid">
+      <div class="card">
+        <div class="cwrap"><div class="lt top">Власть</div><div class="lt left">Левые</div>
+          <div class="plot" id="plot">${compassSVG()}${marks}</div>
+          <div class="lt right">Правые</div><div class="lt bottom">Свобода</div></div>
+        <div class="lg">${legend}</div>
+        ${stripHTML(L)}
+        <p class="note" style="margin-top:12px">Нажмите на фишку, чтобы увидеть идеологию и расстояние до соседа. Расстояния в клетках сетки, всего 20 клеток в ширину. Если фишки стоят слишком близко, они раздвигаются, а настоящая позиция отмечена чёрной точкой с линией к фишке. Позиции сняты с карточек 12axes, погрешность меньше клетки.</p>
+      </div>
+      <div class="card info" id="cinfo">${infoHTML(L)}</div>
+    </div></section>`;
+}
+
+/* ================= Карточки ================= */
+const SORTS={
+ date:['По дате',(a,b)=>a.p.o-b.p.o],
+ left:['Слева направо по компасу',(a,b)=>a.p.xy[0]-b.p.xy[0]],
+ auth:['От власти к свободе',(a,b)=>b.p.xy[1]-a.p.xy[1]],
+ mod:['От умеренных к радикальным',(a,b)=>rad(a.p)-rad(b.p)],
+ pop:['По популярности',(a,b)=>(pop[b.i]||0)-(pop[a.i]||0)||a.p.o-b.p.o],
+ alpha:['По алфавиту',byName]
+};
+function cardHTML(o){
+  const p=o.p,i=o.i;
+  const rows=AXES.map(a=>{
+    const v=p.v[a.k],first=v>=50,share=first?v:100-v,name=first?a.a:a.b;
+    const col=share>=58?POLE[a.k][first?0:1]:'#e9e5da';
+    return `<div class="ar"><span>${name}</span><span class="ab"><i style="width:${share}%;background:${col}"></i></span><b>${pc(share)}</b></div>`;
+  }).join('');
+  const pinned=pins.has(i);
+  return `<article class="pc" style="--d:var(--pd${i})" id="card${i}">
+    <div class="head">${av(i,46)}<div><div class="eyebrow">${p.fam}</div><h3>${p.ide}</h3></div></div>
+    <div class="r"><span class="sub">${p.n} · прошёл опрос ${p.o+1}-м · радикальность ${pc(rad(p))}${cardSort==='pop'?` · ${pop[i]||0} ${plural(pop[i]||0,'нажатие','нажатия','нажатий')}`:''}</span>${p.rel?`<span class="tag">${REL[p.rel]}</span>`:''}</div>
+    <div class="box"><div class="big">${p.best[2]}%</div><div class="sub">Наиболее совместимые</div><div><b>${p.best[0]}</b></div><div class="sub">${p.best[1]}</div></div>
+    <div class="box"><div class="eyebrow">Оси</div>${rows}</div>
+    <div class="two">
+      <div class="box"><div class="eyebrow">Личности</div>${p.pers.map(x=>`<div class="r"><span>${x[0]}</span><b>${x[1]}%</b></div>`).join('')}</div>
+      <div class="box"><div class="eyebrow">Страны</div>${p.ctry.map(x=>`<div class="r"><span>${x[0]}</span><b>${x[1]}%</b></div>`).join('')}</div>
+    </div>
+    <div class="links"><button class="lb" data-pin="${i}" aria-pressed="${pinned}">${pinned?'Закреплён, открепить':'Закрепить'}</button><button class="lb" data-go="compass" data-sel="${i}">На компасе</button><a class="lb" href="${p.url}" target="_blank" rel="noopener">Оригинал на 12axes ↗</a></div>
+  </article>`;
+}
+function cardListHTML(){
+  let L=list();
+  if(cardFam!=='all')L=L.filter(o=>o.p.fam===cardFam);
+  const f=SORTS[cardSort][1],dir=cardRev?-1:1;
+  L.sort((a,b)=>{const pa=pins.has(a.i),pb=pins.has(b.i);if(pa!==pb)return pa?-1:1;return dir*f(a,b)});
+  return L.length?L.map(cardHTML).join(''):`<div class="card empty">В этом семействе нет видимых участников.</div>`;
+}
+function viewCards(){
+  const fams=[...new Set(PEOPLE.map(p=>p.fam))];
+  return `<section class="block"><h2>Участники</h2>
+    <div class="card ctl">
+      <label class="muted" for="csort">Порядок</label>
+      <select id="csort">${Object.entries(SORTS).map(([k,v])=>`<option value="${k}" ${k===cardSort?'selected':''}>${v[0]}</option>`).join('')}</select>
+      <button class="btn" data-crev aria-pressed="${cardRev}">${cardRev?'Обратный порядок: вкл':'Обратный порядок'}</button>
+      <label class="muted" for="cfam">Семейство</label>
+      <select id="cfam"><option value="all">Все</option>${fams.map(f=>`<option value="${f}" ${f===cardFam?'selected':''}>${f}</option>`).join('')}</select>
+    </div>
+    <div class="cards" id="cardlist">${cardListHTML()}</div>
+    <p class="note">Закреплённые карточки всегда идут первыми. Радикальность — средний отход от середины по 12 осям, 0% значит ровно 50/50 везде. Популярность — сколько раз нажимали на фишку участника: на компасе, в легенде, на полосе морали и на осях. Счётчик хранится в этом браузере. Полоса показывает долю той стороны оси, к которой участник ближе, значения от 58% подсвечены.</p></section>`;
+}
+
+/* ================= Совместимость ================= */
+function pairsOf(L){const r=[];for(let x=0;x<L.length;x++)for(let y=x+1;y<L.length;y++)r.push({a:L[x],b:L[y],s:sim(L[x].p,L[y].p)});return r}
+function pairCard(x){
+  const worst=AXES.map(ax=>({ax,d:Math.abs(x.a.p.v[ax.k]-x.b.p.v[ax.k])})).sort((m,n)=>n.d-m.d)[0];
+  return `<button class="pcard" data-pair="${x.a.i},${x.b.i}"><span class="avs">${av(x.a.i,44,1)}${av(x.b.i,44,1)}</span>
+    <span class="pi"><b>${x.a.p.n} × ${x.b.p.n}</b><span class="pbar"><i style="width:${x.s}%;background:linear-gradient(90deg,var(--p${x.a.i}),var(--p${x.b.i}))"></i></span><span class="pv">${pc(x.s)}</span><small>Сильнее всего расходятся: ${worst.ax.n}, ${f1(worst.d)} п.п.</small></span></button>`;
+}
+function viewCompat(){
+  const L=list();
+  if(L.length<2)return `<div class="card empty">Включите хотя бы двух участников.</div>`;
+  const sorted=L.slice().sort(byName);
+  const who=cwho!=='all'&&L.some(o=>o.i===+cwho)?+cwho:null;
+  const mk=(a,b)=>({a,b,s:sim(a.p,b.p)});
+  let body='',hint='';
+  if(cmode==='rank'){
+    let P=pairsOf(L);
+    if(who!==null)P=P.filter(x=>x.a.i===who||x.b.i===who).map(x=>x.a.i===who?x:{a:x.b,b:x.a,s:x.s});
+    P.sort((x,y)=>y.s-x.s);if(corder==='far')P.reverse();
+    body=`<div class="pairs">${P.map(pairCard).join('')}</div>`;
+  }else{
+    const groups=[];
+    if(who!==null){const me=L.find(o=>o.i===who);groups.push({h:me,items:sorted.filter(o=>o.i!==who).map(o=>mk(me,o))})}
+    else sorted.forEach((h,k)=>{
+      const others=cmode==='seq'?sorted.slice(k+1):sorted.filter(o=>o.i!==h.i);
+      if(others.length)groups.push({h,items:others.map(o=>mk(h,o))});
+    });
+    body=groups.map(g=>`<div class="grp2"><div class="gh">${av(g.h.i,38)}<div><b>${g.h.p.n}</b><small>${g.items.length} ${plural(g.items.length,'сравнение','сравнения','сравнений')}</small></div></div><div class="pairs">${g.items.map(pairCard).join('')}</div></div>`).join('');
+    if(who===null&&cmode==='seq')hint=`Участники идут по алфавиту. ${sorted[0].p.n} сравнивается со всеми, затем ${sorted[1].p.n} со всеми, кроме уже сравнённых, и так далее, поэтому ни одна пара не повторяется.`;
+    if(who===null&&cmode==='all')hint='Каждый участник со всеми остальными. Пары повторяются: Баритоныч × Булгаков и Булгаков × Баритоныч показаны в разных группах.';
+    if(who!==null)hint='Выбранный участник против всех остальных по алфавиту.';
+  }
+  const ctl=`<div class="card ctl">
+    <span class="seg2" role="group" aria-label="Режим">${[['rank','Рейтинг'],['seq','По очереди'],['all','С повторами']].map(([k,t])=>`<button data-cmode="${k}" aria-pressed="${cmode===k}">${t}</button>`).join('')}</span>
+    <label class="muted" for="cwho">Участник</label>
+    <select id="cwho"><option value="all">Все</option>${sorted.map(o=>`<option value="${o.i}" ${who===o.i?'selected':''}>${o.p.n}</option>`).join('')}</select>
+    ${cmode==='rank'?`<span class="seg2" role="group" aria-label="Порядок"><button data-corder="near" aria-pressed="${corder==='near'}">сначала близкие</button><button data-corder="far" aria-pressed="${corder==='far'}">сначала далёкие</button></span>`:''}
+  </div>`;
+  const P=pairsOf(L).sort((x,y)=>y.s-x.s),close=P[0],far=P[P.length-1];
+  const R=AXES.map(a=>({a,...range(a,L)})).sort((x,y)=>x.r-y.r),agree=R[0],split=R[R.length-1];
+  let h=`<section class="block"><h2>Совместимость между участниками</h2>${ctl}${hint?`<p class="note">${hint}</p>`:''}${body}
+    <p class="note">Сходство считается здесь: 100 минус средняя разница по 12 осям, умноженная на 1,22. Множитель подобран по пяти парам с сайта, на них ошибка до 8 п.п., точную формулу сайта по таким данным восстановить не удалось. Нажмите на пару, чтобы увидеть разницу по каждой оси.</p></section>
+    <section class="block"><h2>Где сходятся и где расходятся</h2><div class="insights">
+      <div class="ins"><span class="eyebrow">Ближе всего</span><span class="who">${av(close.a.i,26,1)}${close.a.p.n} и ${av(close.b.i,26,1)}${close.b.p.n}</span><span class="big">${pc(close.s)}</span></div>
+      <div class="ins"><span class="eyebrow">Дальше всего</span><span class="who">${av(far.a.i,26,1)}${far.a.p.n} и ${av(far.b.i,26,1)}${far.b.p.n}</span><span class="big">${pc(far.s)}</span></div>
+      <div class="ins"><span class="eyebrow">Больше всего согласия</span><span class="who">${agree.a.n}</span><span class="big">${f1(agree.r)} п.п.</span><span class="note">разброс между ${agree.lo.o.p.n} и ${agree.hi.o.p.n}</span></div>
+      <div class="ins"><span class="eyebrow">Самый большой раскол</span><span class="who">${split.a.n}</span><span class="big">${f1(split.r)} п.п.</span><span class="note">${split.lo.o.p.n}: ${dom(split.lo.o.p,split.a)}; ${split.hi.o.p.n}: ${dom(split.hi.o.p,split.a)}</span></div>
+    </div></section>`;
+  const sims=P.map(x=>x.s),mn=Math.min(...sims),mx=Math.max(...sims);
+  h+=`<section class="block"><h2>Матрица сходства</h2><div class="tablewrap"><table class="mx"><thead><tr><th></th>${L.map(o=>`<th>${dot(o.i)} ${o.p.n}</th>`).join('')}</tr></thead><tbody>`;
+  L.forEach(r=>{
+    h+=`<tr><th>${dot(r.i)} ${r.p.n}</th>`;
+    L.forEach(c=>{
+      if(r.i===c.i){h+=`<td class="diag">—</td>`;return}
+      const s=sim(r.p,c.p),t=mx===mn?.5:(s-mn)/(mx-mn);
+      h+=`<td style="background:color-mix(in srgb,var(--accent) ${Math.round(t*50)}%,var(--surface))">${pc(s)}</td>`;
+    });
+    h+='</tr>';
+  });
+  return h+`</tbody></table></div></section>`;
+}
+
+/* ================= Сравнение ================= */
+const VH=340,VP=14,TX=20;
+function arrow(x1,y1,x2,y2,i){
+  const a=Math.atan2(y2-y1,x2-x1),L=7,W=3.4,bx=x2-Math.cos(a)*L,by=y2-Math.sin(a)*L,px=-Math.sin(a)*W,py=Math.cos(a)*W;
+  return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" style="stroke:var(--p${i})" stroke-width="1.4"/><path d="M${x2} ${y2}L${bx+px} ${by+py}L${bx-px} ${by-py}Z" style="fill:var(--p${i})"/>`;
+}
+function vaxCard(a){
+  const L=list().filter(o=>isOn(a.k,o.i));
+  const yOf=v=>VP+(100-v)/100*(VH-2*VP);
+  const it=L.map(o=>({o,v:o.p.v[a.k],y:yOf(o.p.v[a.k])})).sort((m,n)=>m.y-n.y);
+  const gap=26,ly=it.map(x=>x.y);
+  for(let i=1;i<ly.length;i++)ly[i]=Math.max(ly[i],ly[i-1]+gap);
+  const hi=VH-VP+4;
+  if(ly.length&&ly[ly.length-1]>hi){ly[ly.length-1]=hi;for(let i=ly.length-2;i>=0;i--)ly[i]=Math.min(ly[i],ly[i+1]-gap)}
+  const rg=L.length>1?range(a,L).r:0;
+  let con='',dots='',labs='';
+  it.forEach((x,n)=>{
+    const near=x.v>=50,share=near?x.v:100-x.v;
+    dots+=`<i class="vdot" title="${x.o.p.n}: ${dom(x.o.p,a)}" style="top:${x.y}px;--c:var(--p${x.o.i})"></i>`;
+    con+=arrow(TX+8,x.y,74,ly[n],x.o.i);
+    labs+=`<span class="vlab" title="${x.o.p.n}: ${dom(x.o.p,a)}" style="top:${ly[n]}px;--d:var(--pd${x.o.i})"><b>${x.o.p.n}</b><em>${near?'↑':'↓'} ${pc(share)}</em></span>`;
+  });
+  const ticks=[0,25,50,75,100].map(t=>`<i class="vtick${t===50?' mid':''}" style="top:${yOf(t)}px"></i>`).join('');
+  const tog=list().map(o=>`<button class="av tg" data-axt="${a.k}:${o.i}" aria-pressed="${isOn(a.k,o.i)}" aria-label="${o.p.n} на оси ${a.n}" title="${o.p.n}" style="--d:var(--pd${o.i})">${ini(o.p)}</button>`).join('');
+  return `<div class="card vax"><div class="axhead"><h3>${a.n}</h3><span class="rng">разброс ${f1(rg)} п.п.</span></div>
+    <span class="vpole" style="--pc:${POLE[a.k][0]}">${a.a}</span>
+    <div class="vplot"><i class="vtrack" style="top:${VP}px;height:${VH-2*VP}px;--ta:${POLE[a.k][0]};--tb:${POLE[a.k][1]}"></i>${ticks}
+      <svg class="vcon" width="80" height="${VH}" viewBox="0 0 80 ${VH}" aria-hidden="true">${con}</svg>${dots}${labs}</div>
+    <span class="vpole" style="--pc:${POLE[a.k][1]}">${a.b}</span>
+    <div class="vtog"><span class="lbl">На оси:</span>${tog}</div></div>`;
+}
+function secAxes(L){
+  const tg=L.map(o=>{const n=AXES.filter(a=>!isOn(a.k,o.i)).length;const st=n===0?'true':n===AXES.length?'false':'mixed';return `<button class="chip" data-axp="${o.i}" aria-pressed="${st}">${dot(o.i)}${o.p.n}</button>`}).join('');
+  let h=`<section class="block" id="sec-axes"><h2>Оси рядом</h2>
+    <div class="card" style="display:grid;gap:10px"><div class="eyebrow">Фишки на всех осях сразу</div>
+      <div class="chips wrapchips">${tg}</div>
+      <div class="links"><button class="btn" data-axall="1">Показать всех</button><button class="btn" data-axall="0">Убрать всех</button></div>
+      <p class="note">Под каждой осью свои кнопки: можно убрать или вернуть фишку только на ней. Скрытые вверху страницы участники сюда не попадают. Ник и процент на плашке показывают сторону, к которой участник ближе, стрелка ↑ ведёт к верхнему полюсу, ↓ к нижнему. Точка на оси стоит на настоящей позиции, плашки раздвинуты, чтобы читались.</p></div>`;
+  GROUPS.forEach((gn,g)=>{
+    h+=`<h3 class="groupname" style="--gc:var(--g${g})">${gn}</h3><div class="vgrid">${AXES.filter(a=>a.g===g).map(vaxCard).join('')}</div>`;
+  });
+  return h+'</section>';
+}
+function secRec(L){
+  let h=`<section class="block" id="sec-rec"><h2>Рекорды по осям</h2><p class="note">Кто дальше всех зашёл к каждому из двух полюсов. Значение — доля этого полюса.</p>`;
+  GROUPS.forEach((gn,g)=>{
+    h+=`<h3 class="groupname" style="--gc:var(--g${g})">${gn}</h3><div class="vgrid">`;
+    AXES.filter(a=>a.g===g).forEach(a=>{
+      const s=L.slice().sort((x,y)=>y.p.v[a.k]-x.p.v[a.k]),t=s[0],b=s[s.length-1];
+      const row=(o,label,val,pole)=>`<div class="rrow"><span class="t">${label}</span><span class="who">${av(o.i,26)}${o.p.n}</span><b class="v">${f1(val)}% <span class="muted" style="font-weight:500">${pole}</span></b></div>`;
+      h+=`<div class="card rec"><h3>${a.n}</h3>${row(t,SUP[a.k][0],t.p.v[a.k],a.a)}${row(b,SUP[a.k][1],100-b.p.v[a.k],a.b)}</div>`;
+    });
+    h+='</div>';
+  });
+  return h+'</section>';
+}
+function secRoles(L){
+  const S=L.map(o=>{
+    const ot=L.filter(x=>x.i!==o.i).map(x=>({x,s:sim(o.p,x.p)})).sort((a,b)=>b.s-a.s);
+    return {o,rad:rad(o.p),best:ot[0],worst:ot[ot.length-1],avg:mean(ot.map(z=>z.s))};
+  });
+  const arg=(f,max)=>S.reduce((m,s)=>(max?f(s)>f(m):f(s)<f(m))?s:m,S[0]);
+  const P=pairsOf(L).sort((x,y)=>y.s-x.s),farP=P[P.length-1];
+  const tile=(t,s,big,note)=>`<div class="ins"><span class="eyebrow">${t}</span><span class="who">${av(s.o.i,28)}${s.o.p.n}</span><span class="big">${big}</span><span class="note">${note}</span></div>`;
+  const rd=arg(s=>s.rad,true),md=arg(s=>s.rad,false),un=arg(s=>s.best.s,false),fa=arg(s=>s.avg,false),ty=arg(s=>s.avg,true);
+  let h=`<section class="block" id="sec-roles"><h2>Роли среди участников</h2><div class="insights">
+    ${tile('Самый радикальный',rd,pc(rd.rad),'средний отход от середины по осям')}
+    ${tile('Самый умеренный',md,pc(md.rad),'ближе всех к середине по осям')}
+    ${tile('Самый уникальный',un,pc(un.best.s),'столько совпадения даже с ближайшим: '+un.best.x.p.n)}
+    ${tile('Самый далёкий от всех',fa,pc(fa.avg),'среднее сходство с остальными')}
+    ${tile('Ближе всех к остальным',ty,pc(ty.avg),'среднее сходство с остальными')}
+    <div class="ins"><span class="eyebrow">Самая далёкая пара</span><span class="who">${av(farP.a.i,26,1)}${farP.a.p.n} и ${av(farP.b.i,26,1)}${farP.b.p.n}</span><span class="big">${pc(farP.s)}</span><span class="note">сходство по 12 осям</span></div>
+  </div>
+  <div class="tablewrap"><table><thead><tr><th>Участник</th><th>Радикальность</th><th>Среднее сходство</th><th>Ближайший</th><th>Самый далёкий</th></tr></thead><tbody>
+    ${S.slice().sort((a,b)=>b.rad-a.rad).map(s=>`<tr><td>${dot(s.o.i)} ${s.o.p.n}</td><td><span class="mini"><i style="width:${s.rad}%"></i></span>${pc(s.rad)}</td><td>${pc(s.avg)}</td><td class="l">${s.best.x.p.n}, ${pc(s.best.s)}</td><td class="l">${s.worst.x.p.n}, ${pc(s.worst.s)}</td></tr>`).join('')}
+  </tbody></table></div></section>`;
+  return h;
+}
+function groupUnity(ps){
+  const s=[];for(let a=0;a<ps.length;a++)for(let b=a+1;b<ps.length;b++)s.push(sim(ps[a],ps[b]));
+  return (mean(s)+Math.min(...s))/2;
+}
+function bestGroups(L){
+  const n=L.length,res={};
+  for(let m=1;m<(1<<n);m++){
+    const idx=[];for(let i=0;i<n;i++)if(m>>i&1)idx.push(i);
+    if(idx.length<2)continue;
+    const u=groupUnity(idx.map(i=>L[i].p));
+    if(!res[idx.length]||u>res[idx.length].u)res[idx.length]={u,ids:idx.map(i=>L[i].i)};
+  }
+  return res;
+}
+const verdict=u=>u>=80?'высокий':u>=65?'заметный':u>=50?'слабый':'низкий';
+function secUnity(L){
+  const best=bestGroups(L),sizes=Object.keys(best).map(Number).sort((a,b)=>a-b);
+  let ids=[...uni].filter(i=>vis.has(i));
+  if(ids.length<2)ids=(best[Math.min(3,L.length)]||best[2]).ids;
+  const u=groupUnity(ids.map(i=>PEOPLE[i])),gl=ids.map(i=>({p:PEOPLE[i],i}));
+  const fr=AXES.map(a=>({a,r:range(a,gl).r})).sort((x,y)=>y.r-x.r);
+  const tag=r=>r>40?['раскол','var(--polB)']:r>20?['спорят','var(--g2)']:['согласны','var(--g1)'];
+  let h=`<section class="block" id="sec-unity"><h2>Кто мог бы объединиться</h2>
+    <p class="note">Оценка по близости взглядов, а не прогноз. Берём среднее сходство всех пар в группе и сходство самой далёкой пары, усредняем эти два числа. Слабое звено весит половину, поэтому один далёкий участник сильно роняет результат.</p>
+    <div class="best">${sizes.map(k=>{const b=best[k];return `<button class="brow pcard" data-uniset="${b.ids.join(',')}"><span class="avs">${b.ids.map(i=>av(i,34,1)).join('')}</span><span class="pi"><b>${k===L.length?'Все вместе':'Лучший союз из '+k}</b><small>${b.ids.map(i=>PEOPLE[i].n).join(', ')}</small><span class="pbar"><i style="width:${b.u}%;background:var(--accent)"></i></span></span><span class="pv">${pc(b.u)}</span></button>`}).join('')}</div>
+    <div class="card ubuild"><div class="eyebrow">Свой состав</div>
+      <div class="chips wrapchips">${L.map(o=>`<button class="chip" data-uni="${o.i}" aria-pressed="${ids.includes(o.i)}">${dot(o.i)}${o.p.n}</button>`).join('')}</div>
+      <div class="ubig"><span class="big">${pc(u)}</span><span>шанс объединиться, ${verdict(u)}</span></div>
+      <div style="display:grid;gap:8px"><div class="eyebrow">Где группа расходится</div>
+      ${fr.map(x=>{const [t,c]=tag(x.r);return `<div class="frow"><span>${x.a.n}</span><span class="fbar"><i style="width:${Math.max(3,x.r)}%;background:${c}"></i></span><span class="fv">${f1(x.r)} п.п. · ${t}</span></div>`}).join('')}</div></div></section>`;
+  return h;
+}
+function pairOut(){
+  const p=PEOPLE[pair[0]],q=PEOPLE[pair[1]];
+  if(pair[0]===pair[1])return `<div class="card empty">Выберите двух разных участников.</div>`;
+  const rows=AXES.map(a=>({a,x:p.v[a.k],y:q.v[a.k]}));rows.forEach(r=>r.d=Math.abs(r.x-r.y));
+  if(pairSort==='diff')rows.sort((m,n)=>n.d-m.d);
+  const top=new Set(rows.slice().sort((m,n)=>n.d-m.d).slice(0,3).map(r=>r.a.k));
+  let h=`<div class="card"><div class="simbig"><span class="big">${pc(sim(p,q))}</span><span class="muted">сходство ${dot(pair[0])}${p.n} и ${dot(pair[1])}${q.n}</span></div>
+    <p class="note" style="margin:6px 0 10px">Три самые большие разницы выделены оранжевым.</p>`;
+  rows.forEach(r=>{
+    const a=r.a,x1=100-r.x,x2=100-r.y,lo=Math.min(x1,x2),hi=Math.max(x1,x2);
+    h+=`<div class="prow ${top.has(a.k)?'hot':''}"><div class="nm"><b>${a.n}</b><small><span class="pa">${a.a}</span> ↔ <span class="pb">${a.b}</span></small></div>
+      <div class="track"><span class="seg" style="left:${lo}%;width:${hi-lo}%"></span><span class="pt" style="left:${x1}%;--c:var(--p${pair[0]})" title="${p.n}: ${dom(p,a)}"></span><span class="pt" style="left:${x2}%;--c:var(--p${pair[1]})" title="${q.n}: ${dom(q,a)}"></span></div>
+      <div class="d">${f1(r.d)}</div></div>`;
+  });
+  return h+'</div>';
+}
+function secPair(){
+  const opts=i=>PEOPLE.map((p,j)=>`<option value="${j}" ${j===i?'selected':''}>${p.n}</option>`).join('');
+  return `<section class="block" id="sec-pair"><h2>Двое по осям</h2>
+    <div class="pairctl"><label class="muted" for="pa">Первый</label><select id="pa">${opts(pair[0])}</select>
+    <label class="muted" for="pb">Второй</label><select id="pb">${opts(pair[1])}</select>
+    <span class="seg2" role="group" aria-label="Порядок"><button data-sort="diff" aria-pressed="${pairSort==='diff'}">по разнице</button><button data-sort="grp" aria-pressed="${pairSort==='grp'}">по группам</button></span></div>
+    <div id="pairOut">${pairOut()}</div></section>`;
+}
+function radar(L){
+  const cx=330,cy=300,R=185,n=AXES.length;
+  const ang=i=>(-90+i*360/n)*Math.PI/180;
+  const pt=(i,r)=>[cx+r*Math.cos(ang(i)),cy+r*Math.sin(ang(i))];
+  let s=`<svg viewBox="0 0 660 600" role="img" aria-label="Радарная диаграмма 12 осей">`;
+  [25,50,75,100].forEach(t=>{
+    const pts=AXES.map((_,i)=>pt(i,R*t/100).join(',')).join(' ');
+    s+=`<polygon points="${pts}" fill="none" stroke="var(--line)" stroke-width="${t===50?1.5:1}" ${t===50?'stroke-dasharray="4 4"':''}/>`;
+    s+=`<text x="${cx+4}" y="${cy-R*t/100-3}" font-size="9" fill="var(--muted)">${t}</text>`;
+  });
+  AXES.forEach((a,i)=>{
+    const [x,y]=pt(i,R);
+    s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`;
+    const c=Math.cos(ang(i)),sn=Math.sin(ang(i)),lx=cx+(R+16)*c,ly=cy+(R+16)*sn;
+    const anc=c>0.3?'start':c<-0.3?'end':'middle',y0=sn>0.5?ly+10:sn<-0.5?ly-16:ly-5;
+    s+=`<text text-anchor="${anc}" y="${y0}"><tspan x="${lx}" font-size="12" font-weight="600" fill="var(--fg)">${a.n}</tspan><tspan x="${lx}" dy="14" font-size="10.5" fill="var(--g${a.g})">${a.a}</tspan></text>`;
+  });
+  L.forEach(o=>{
+    const pts=AXES.map((a,i)=>pt(i,R*o.p.v[a.k]/100).join(',')).join(' ');
+    s+=`<polygon points="${pts}" fill="var(--p${o.i})" fill-opacity=".07" stroke="var(--p${o.i})" stroke-width="2" stroke-linejoin="round"/>`;
+    AXES.forEach((a,i)=>{const [x,y]=pt(i,R*o.p.v[a.k]/100);s+=`<circle cx="${x}" cy="${y}" r="3" fill="var(--p${o.i})"/>`});
+  });
+  return s+'</svg>';
+}
+function secRadar(L){
+  return `<section class="block" id="sec-radar"><h2>Радар</h2><div class="card radarbox">${radar(L)}
+    <div class="legend">${L.map(o=>`<span>${dot(o.i)}${o.p.n}</span>`).join('')}</div>
+    <p class="note" style="margin-top:8px">Чем дальше точка от центра, тем ближе результат к первому полюсу оси (он подписан цветом под названием). Пунктир — 50%.</p></div></section>`;
+}
+function viewCompare(){
+  const L=list();
+  const jumps=[['sec-axes','Оси'],['sec-rec','Рекорды'],['sec-roles','Роли'],['sec-unity','Объединение'],['sec-pair','Двое'],['sec-radar','Радар']];
+  let h=`<div class="jump" role="navigation" aria-label="Разделы сравнения">${jumps.map(([id,t])=>`<button class="jb" data-jump="${id}">${t}</button>`).join('')}</div>`;
+  h+=`<div class="stack">${secAxes(L)}`;
+  if(L.length>=2)h+=secRec(L)+secRoles(L)+secUnity(L);
+  else h+=`<div class="card empty">Включите хотя бы двух участников, чтобы увидеть рекорды, роли и шанс объединения.</div>`;
+  return h+secPair()+secRadar(L)+'</div>';
+}
+
+/* ================= Таблица ================= */
+function cell(v){
+  const t=Math.abs(v-50)/50,side=v>=50?'var(--polA)':'var(--polB)';
+  return `background:color-mix(in srgb,${side} ${Math.round(t*45)}%,var(--surface))`;
+}
+function viewTable(){
+  const L=list();
+  let h=`<section class="block"><h2>Все значения</h2><div class="tablewrap"><table><thead><tr><th>Ось</th>${L.map(o=>`<th>${dot(o.i)} ${o.p.n}</th>`).join('')}<th>Разброс</th></tr></thead><tbody>`;
+  GROUPS.forEach((gn,g)=>{
+    h+=`<tr class="grp"><th colspan="${L.length+2}">${gn}</th></tr>`;
+    AXES.filter(a=>a.g===g).forEach(a=>{
+      h+=`<tr><td class="axname"><b>${a.n}</b><div class="p"><i class="pa">${a.a}</i> ↔ <i class="pb">${a.b}</i></div></td>`;
+      L.forEach(o=>{const v=o.p.v[a.k];h+=`<td style="${cell(v)}" title="${o.p.n}: ${dom(o.p,a)}">${f1(v)}</td>`});
+      h+=`<td>${f1(range(a,L).r)}</td></tr>`;
+    });
+  });
+  return h+`</tbody></table></div><p class="note">В ячейках доля первого полюса, %. Синий оттенок — результат ближе к первому полюсу, оранжевый — ко второму, чем насыщеннее, тем дальше от середины.</p></section>`;
+}
+
+/* ================= Каркас ================= */
+const VIEWS={compass:viewCompass,cards:viewCards,compat:viewCompat,compare:viewCompare,table:viewTable};
+const ALIAS={axes:'compare',pair:'compare'};
+function render(){
+  document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.v===view)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+  renderChips();
+  $('#view').innerHTML=VIEWS[view]();
+  if(view==='compass')layoutAll();
+  if(pendingJump){const el=document.getElementById(pendingJump);pendingJump=null;if(el)el.scrollIntoView({block:'start'})}
+}
+function route(){const h=location.hash.slice(1),v=ALIAS[h]||h;view=VIEWS[v]?v:'compass';render()}
+function go(v){if(location.hash.slice(1)===v){route()}else location.hash='#'+v}
+
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.chip[data-i]');
+  if(c){const i=+c.dataset.i;if(vis.has(i)){if(vis.size>1)vis.delete(i)}else vis.add(i);save();render();return}
+  const g=e.target.closest('[data-go]');
+  if(g){if(g.dataset.sel!==undefined)sel=+g.dataset.sel;go(g.dataset.go);return}
+  const s=e.target.closest('[data-sel]');
+  if(s){
+    const focusMk=s.classList.contains('mk');
+    sel=+s.dataset.sel;bump(sel);save();render();
+    if(focusMk){const m=document.querySelector('.mk[data-sel="'+sel+'"]');if(m)m.focus({preventScroll:true})}
+    return;
+  }
+  const pr=e.target.closest('[data-pair]');
+  if(pr){pair=pr.dataset.pair.split(',').map(Number);pendingJump='sec-pair';go('compare');return}
+  const co=e.target.closest('[data-cmode]');
+  if(co){cmode=co.dataset.cmode;render();return}
+  const cd=e.target.closest('[data-corder]');
+  if(cd){corder=cd.dataset.corder;render();return}
+  const so=e.target.closest('[data-sort]');
+  if(so){pairSort=so.dataset.sort;render();return}
+  const pin=e.target.closest('[data-pin]');
+  if(pin){const i=+pin.dataset.pin;if(pins.has(i))pins.delete(i);else pins.add(i);save();$('#cardlist').innerHTML=cardListHTML();return}
+  if(e.target.closest('[data-crev]')){cardRev=!cardRev;render();return}
+  const at=e.target.closest('[data-axt]');
+  if(at){const [k,i]=at.dataset.axt.split(':');setAx(k,+i,!isOn(k,+i));bump(+i);save();render();return}
+  const ap=e.target.closest('[data-axp]');
+  if(ap){const i=+ap.dataset.axp,allOn=AXES.every(a=>isOn(a.k,i));AXES.forEach(a=>setAx(a.k,i,!allOn));save();render();return}
+  const aa=e.target.closest('[data-axall]');
+  if(aa){const on=aa.dataset.axall==='1';PEOPLE.forEach((_,i)=>AXES.forEach(a=>setAx(a.k,i,on)));save();render();return}
+  const uc=e.target.closest('[data-uni]');
+  if(uc){
+    const i=+uc.dataset.uni;
+    let cur=new Set([...uni].filter(x=>vis.has(x)));
+    if(cur.size<2){const b=bestGroups(list());cur=new Set((b[Math.min(3,list().length)]||b[2]).ids)}
+    if(cur.has(i))cur.delete(i);else cur.add(i);
+    uni=cur;render();return;
+  }
+  const us=e.target.closest('[data-uniset]');
+  if(us){uni=new Set(us.dataset.uniset.split(',').map(Number));render();return}
+  const jb=e.target.closest('[data-jump]');
+  if(jb){const el=document.getElementById(jb.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+});
+document.addEventListener('change',e=>{
+  const id=e.target.id;
+  if(id==='pa'||id==='pb'){pair=[+$('#pa').value,+$('#pb').value];$('#pairOut').innerHTML=pairOut();return}
+  if(id==='csort'){cardSort=e.target.value;$('#cardlist').innerHTML=cardListHTML();return}
+  if(id==='cfam'){cardFam=e.target.value;$('#cardlist').innerHTML=cardListHTML();return}
+  if(id==='cwho'){cwho=e.target.value;render()}
+});
+window.addEventListener('hashchange',route);
+let rz=0;window.addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{if(view==='compass')layoutAll()})});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(view==='compass')layoutAll()}).catch(()=>{});
+route();
+</script>
+
+</body></html>
